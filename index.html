@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REXTON — Marco</title>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, warm — a case study told like a brand film credit.
+   IDEA: the Rexton yellow frame — the square that holds "Instant Fit." while the second line rotates.
+   PICTURE: Marco at the morning market, full bleed, inside the yellow frame.
+   COLOUR and TYPE: white and deep black fields, one sharp Rexton yellow #F8E600; Barlow Semi Condensed + Inter.
+   LAYOUT: full-width bands; films first, then story, roads not taken, casting, storyboard, In/Out, kit, credits. */
+:root{color-scheme:light dark;--y:#F8E600;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f3f3f0);--mute:light-dark(#5d5d5a,#a5a5a0);--line:light-dark(#e6e6e1,#262624);--soft:light-dark(#f4f4f0,#151514)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Inter,sans-serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance;text-transform:uppercase}
+h2{font-size:clamp(34px,5vw,56px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:62ch}.lead{font-size:19px;line-height:1.55}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.dark{background:#0b0b0b;color:#f3f3f0;--ink:#f3f3f0;--mute:#a5a5a0;--line:#262624;--soft:#151514}
+.tag{display:inline-block;font:600 13px/1 Inter,sans-serif;padding:7px 10px;background:var(--y);color:#0b0b0b;margin-bottom:18px}
+img,video{display:block;width:100%;height:auto}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body[data-l=uk] .en,body:not([data-l=uk]) .uk{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:22px;padding:14px max(5vw,16px);color:#fff;transition:background .3s,color .3s}
+.nav.on{background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--ink);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:800 22px/1 "Barlow Semi Condensed",Inter,sans-serif;letter-spacing:.02em;color:var(--y);text-decoration:none}
+.nav.on .logo{color:var(--ink)}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-size:14px}
+.links a{color:inherit;text-decoration:none;opacity:.85}.links a:hover{opacity:1;text-decoration:underline}
+.lang{display:flex;border:1px solid currentColor}.lang button{font:600 12px/1 Inter;padding:8px 10px;min-height:32px;background:none;border:0;color:inherit;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--y);color:#0b0b0b}
+@media(max-width:860px){.links{display:none}.lang{margin-left:auto}}
+</style>
+<nav class="nav" id="nav">
+  <a class="logo" href="#top">REXTON</a>
+  <div class="links">
+    <a href="#film"><span class="en">Film</span><span class="uk">Фільм</span></a>
+    <a href="#story"><span class="en">Story</span><span class="uk">Історія</span></a>
+    <a href="#concepts"><span class="en">Concepts</span><span class="uk">Концепції</span></a>
+    <a href="#casting"><span class="en">Casting</span><span class="uk">Кастинг</span></a>
+    <a href="#frames"><span class="en">Frame by frame</span><span class="uk">Покадрово</span></a>
+    <a href="#kit"><span class="en">Campaign kit</span><span class="uk">Комплект</span></a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button data-set="en" aria-pressed="true">EN</button><button data-set="uk" aria-pressed="false">UA</button></div>
+</nav>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;background:#0b0b0b;color:#fff;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,.75) 100%)}
+.hcopy{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(40px,7vh,90px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;max-width:1440px;width:100%;margin:0 auto}
+.frame{border:4px solid var(--y);padding:clamp(18px,2.5vw,30px) clamp(20px,3vw,36px);width:fit-content}
+.frame h1{font-size:clamp(44px,8vw,104px)}
+.rot{display:block;position:relative;color:#fff;height:1.06em;overflow:hidden}
+.rot span{position:absolute;left:0;top:0;white-space:nowrap;transform:translateY(110%);animation:w 4.2s cubic-bezier(.8,0,.2,1) infinite}
+.rot span:nth-child(2){animation-delay:1.4s}.rot span:nth-child(3){animation-delay:2.8s}
+@keyframes w{0%{transform:translateY(110%)}8%,33.3%{transform:translateY(0)}41.3%,100%{transform:translateY(-110%)}}
+@media (prefers-reduced-motion:reduce){.rot span:first-child{transform:none}}
+.fit{color:var(--y);display:block}
+.hmeta{font-size:15px;max-width:34ch;opacity:.92}
+.hmeta b{display:block;font:700 20px/1.2 "Barlow Semi Condensed",Inter,sans-serif;text-transform:uppercase;margin-bottom:6px}
+@media(max-width:760px){.hcopy{grid-template-columns:1fr}}
+</style>
+<header class="hero" id="top">
+  <video src="v/hero.mp4" poster="img/poster_hero.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="hcopy">
+    <div class="frame">
+      <h1><span class="fit">Instant Fit.</span><span class="rot"><span>Move On.</span><span>Play On.</span><span>Rely On.</span></span></h1>
+    </div>
+    <div class="hmeta">
+      <b>Marco · Morning Ritual</b>
+      <span class="en">AI-generated campaign film for REXTON Reach Instant Fit BT, 2026. A case study: the story, the roads not taken, casting, and how it was built shot by shot.</span>
+      <span class="uk">ШІ-кампанія для REXTON Reach Instant Fit BT, 2026. Кейс: історія, варіанти, від яких відмовились, кастинг і покадрова робота над фільмом.</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.film video{background:#000;aspect-ratio:16/9}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:end;margin-bottom:28px}
+.fhead p{color:var(--mute);margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:28px}
+.facts div{padding:18px 18px 0 0}.facts b{display:block;font:800 30px/1 "Barlow Semi Condensed",Inter,sans-serif;color:var(--y)}.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band dark film" id="film">
+  <div class="wrap">
+    <div class="fhead">
+      <h2><span class="en">The film</span><span class="uk">Фільм</span></h2>
+      <p><span class="en">Main video · 16:9 · with sound</span><span class="uk">Основний ролик · 16:9 · зі звуком</span></p>
+    </div>
+    <video src="v/main.mp4" poster="img/poster_main.webp" controls preload="metadata" playsinline></video>
+    <div class="facts">
+      <div><b>30″</b><span class="en">main film, 16:9</span><span class="uk">основний ролик, 16:9</span></div>
+      <div><b>4</b><span class="en">films in the campaign kit</span><span class="uk">ролики в комплекті кампанії</span></div>
+      <div><b>3</b><span class="en">script concepts</span><span class="uk">концепції сценарію</span></div>
+      <div><b>10</b><span class="en">pages of the Magnific Space</span><span class="uk">сторінок у просторі Magnific</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.lines{display:grid;gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.lines div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lines b{font:700 19px/1.2 "Barlow Semi Condensed",Inter,sans-serif;text-transform:uppercase}
+.yframe{position:relative}.yframe::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:4px solid var(--y);z-index:0}.yframe img{position:relative;z-index:1}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+@media(max-width:480px){.lines div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="story">
+  <div class="wrap two">
+    <div>
+      <span class="tag"><span class="en">The story</span><span class="uk">Історія</span></span>
+      <h2><span class="en">A family dinner begins at the market</span><span class="uk">Сімейна вечеря починається на ринку</span></h2>
+      <p class="lead" style="margin-top:22px"><span class="en">Marco is in his fifties: warm, fit, known to everyone by name. Every morning he goes to the market to pick produce for his grandkids and to catch up with the people he has known for years. The device just stays in his ear, and the whole morning plays out around it.</span><span class="uk">Марко за п’ятдесят: теплий, енергійний, його всі знають на ім’я. Щоранку він іде на ринок обрати продукти для онуків і поговорити з людьми, яких знає роками. Пристрій просто сидить у вусі, а весь ранок розгортається довкола нього.</span></p>
+      <p><span class="en">The script was developed together with a copywriter specifically for this campaign. Each beat of the story carries one product feature, and the campaign line holds the structure: “Instant Fit” never changes, while the second line rotates.</span><span class="uk">Сценарій розроблено разом із копірайтером спеціально для цієї кампанії. Кожен поворот історії несе одну властивість продукту, а рядок кампанії тримає структуру: «Instant Fit» не змінюється, а другий рядок змінюється.</span></p>
+      <div class="lines">
+        <div><b>Move On</b><span class="en">Instant Fit — ready to wear the moment you need it. A ray of morning light finds the device in Marco’s ear. He never touches it.</span><span class="uk">Instant Fit — готовий до носіння одразу. Ранковий промінь знаходить пристрій у вусі Марко. Він його навіть не торкається.</span></div>
+        <div><b>Rely On</b><span class="en">Multi-Voice Focus — a loud market, a friend calling from the next stall, every voice caught.</span><span class="uk">Multi-Voice Focus — гучний ринок, друг гукає з сусіднього ряду, і чути кожен голос.</span></div>
+        <div><b>Play On</b><span class="en">Seamless connectivity — coffee in one hand, bags in the other, a hands-free call.</span><span class="uk">Безшовне з’єднання — кава в одній руці, сумки в іншій, дзвінок без рук.</span></div>
+      </div>
+    </div>
+    <div class="yframe"><img src="img/kv03.webp" alt="Marco at the morning market" loading="lazy"></div>
+  </div>
+</section>
+
+<style>
+.prev{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cast3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.cast3 figure{margin:0}.cast3 img{aspect-ratio:4/5;object-fit:cover}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+figcaption b{display:block;color:var(--ink);font:700 17px/1.2 "Barlow Semi Condensed",Inter,sans-serif;text-transform:uppercase}
+@media(max-width:860px){.prev{grid-template-columns:1fr}}
+</style>
+<section class="band dark" id="continuity">
+  <div class="wrap">
+    <span class="tag"><span class="en">Continuity</span><span class="uk">Продовження</span></span>
+    <div class="prev">
+      <div>
+        <h2><span class="en">Same market, same neighbours</span><span class="uk">Той самий ринок, ті самі сусіди</span></h2>
+        <p class="lead" style="margin-top:22px"><span class="en">Marco’s film continues the story of the earlier Rexton Reach film “Every Voice Matters”. It returns to the same food-truck market and the same townspeople, so the new hero walks into a world the audience already knows.</span><span class="uk">Фільм про Марко продовжує історію попереднього ролика Rexton Reach «Every Voice Matters». Дія повертається на той самий ринок із фудтраком і до тих самих городян, тож новий герой входить у світ, який глядач уже знає.</span></p>
+        <p style="color:var(--mute)"><span class="en">Daniel wore Reach R-Li, Emily wore Reach Inox-CIC Li. Marco joins them with Reach Instant Fit BT.</span><span class="uk">Деніел носив Reach R-Li, Емілі — Reach Inox-CIC Li. Марко приєднується до них із Reach Instant Fit BT.</span></p>
+        <div class="cast3">
+          <figure><img src="img/prev_daniel.webp" alt="Daniel" loading="lazy"><figcaption><b>Daniel</b>Reach R-Li</figcaption></figure>
+          <figure><img src="img/prev_emily.webp" alt="Emily" loading="lazy" style="object-position:30% 20%"><figcaption><b>Emily</b>Reach Inox-CIC Li</figcaption></figure>
+          <figure><img src="img/cast_c.webp" alt="Marco" loading="lazy" style="object-position:50% 20%"><figcaption><b>Marco</b>Reach Instant Fit BT</figcaption></figure>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <video src="v/evm.mp4" poster="img/poster_evm.webp" controls preload="none" playsinline></video>
+        <figcaption><b>Every Voice Matters</b><span class="en">The previous Rexton Reach film, the world Marco’s story grows from</span><span class="uk">Попередній фільм Rexton Reach — світ, із якого виростає історія Марко</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:40px}
+.card{grid-column:span 2;display:flex;flex-direction:column;background:var(--soft)}
+.card.big{grid-column:span 3}
+.card img{aspect-ratio:3/2;object-fit:cover}
+.card .tx{padding:18px 20px 22px}.card h3{margin-bottom:8px}.card p{font-size:15px;margin:0;color:var(--mute)}
+.card .st{font:600 12px/1 Inter;display:inline-block;padding:6px 8px;margin-bottom:12px;border:1px solid var(--line)}
+.card.won .st{background:var(--y);color:#0b0b0b;border-color:var(--y)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}.pair img{aspect-ratio:1/1}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.card.wide img{aspect-ratio:16/9;height:100%}.card.wide .tx{padding:28px clamp(20px,3vw,44px)}.card.wide h3{font-size:32px}.card.wide p{font-size:16px}
+@media(max-width:900px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.card.big{grid-column:span 1}.card.wide{grid-column:1/-1}}
+@media(max-width:560px){.cgrid{grid-template-columns:1fr}.card.wide{grid-template-columns:1fr}}
+</style>
+<section class="band" id="concepts">
+  <div class="wrap">
+    <span class="tag"><span class="en">Roads not taken</span><span class="uk">Варіанти</span></span>
+    <h2><span class="en">Different stories, one idea: mastery</span><span class="uk">Різні історії, одна ідея: майстерність</span></h2>
+    <p class="lead" style="margin-top:22px"><span class="en">Before Marco went to the market, he was other people. The core idea, mastery, ran through every option: people who refuse to slow down and care about every detail. Each concept got its own hero, look and visuals before the client chose.</span><span class="uk">Перш ніж Марко пішов на ринок, він був іншими людьми. Головна ідея, майстерність, проходила крізь усі варіанти: люди, які не збираються сповільнюватися і дбають про кожну деталь. Кожна концепція отримала власного героя, стилістику й візуали ще до вибору клієнта.</span></p>
+    <div class="cgrid">
+      <article class="card big">
+        <div class="pair"><img src="img/c_insp.webp" alt="" loading="lazy"><img src="img/c_insp_sketch.webp" alt="" loading="lazy"></div>
+        <div class="tx"><span class="st"><span class="en">Concept · The Inspiration</span><span class="uk">Концепція · Натхнення</span></span><h3><span class="en">Marco the jewellery maker</span><span class="uk">Марко — майстер біжутерії</span></h3><p><span class="en">A craftsman in a tiny workshop, a blank sheet and city noise outside. The device brings back a bird’s song through the chaos, and with it the sketch, the metal and the finished piece on velvet.</span><span class="uk">Майстер у крихітній майстерні, чистий аркуш і шум міста за вікном. Пристрій повертає крізь хаос пташиний спів, а з ним і ескіз, метал та готову прикрасу на оксамиті.</span></p></div>
+      </article>
+      <article class="card big">
+        <div class="pair"><img src="img/c_park.webp" alt="" loading="lazy"><img src="img/c_park_grid.webp" alt="" loading="lazy"></div>
+        <div class="tx"><span class="st"><span class="en">Concept · Park</span><span class="uk">Концепція · Парк</span></span><h3><span class="en">An adventure in the park</span><span class="uk">Пригода в парку</span></h3><p><span class="en">A woman on a bench in a busy square: a street band, fountains, laughter. Multi-Voice Focus splits the noise into layers. She picks out the one voice that matters and turns from bystander into the hero of the moment.</span><span class="uk">Жінка на лавці посеред жвавої площі: вуличний оркестр, фонтани, сміх. Multi-Voice Focus розкладає шум на шари. Вона вирізняє той один голос, що має значення, і з глядачки стає героїнею моменту.</span></p></div>
+      </article>
+      <article class="card won wide">
+        <img src="img/c_market2.webp" alt="" loading="lazy">
+        <div class="tx"><span class="st"><span class="en">Chosen · The Market</span><span class="uk">Обрано · Ринок</span></span><h3><span class="en">Morning Ritual</span><span class="uk">Ранковий ритуал</span></h3><p><span class="en">A chef heading to the market before cooking a feast for his guests: the ingredients, the people around him, every detail. The client chose this story, and it grew into Marco’s morning ritual.</span><span class="uk">Шеф іде на ринок, перш ніж приготувати бенкет для гостей: продукти, люди довкола, кожна деталь. Клієнт обрав саме цю історію, і вона виросла в ранковий ритуал Марко.</span></p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.scroller{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.scroller>*{flex:0 0 auto;scroll-snap-align:start}
+.ctrl{display:flex;gap:8px;margin-left:auto}
+.ctrl button{width:44px;height:44px;border:1px solid currentColor;background:none;color:inherit;font-size:20px;cursor:pointer}
+.ctrl button:hover{background:var(--y);color:#0b0b0b;border-color:var(--y)}
+.rowh{display:flex;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.actor{margin:0}.actor img{aspect-ratio:4/5;object-fit:cover}
+.actor.final img{outline:4px solid var(--y);outline-offset:-4px}
+.ccard{margin-top:clamp(56px,7vw,96px);padding-top:40px;border-top:1px solid var(--line)}
+.cc{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:10px;margin-top:28px}
+.cc figure{margin:0;position:relative;background:#151514}
+.cc img{height:100%;object-fit:cover}
+.cc .p{grid-row:span 2}.cc .p img{aspect-ratio:4/5}
+.cc .sq img{aspect-ratio:1/1}
+.cc .tall{grid-row:span 2}.cc .tall img{aspect-ratio:auto;height:100%}
+.cc .wide{grid-column:span 2}.cc .wide img{aspect-ratio:16/9}
+.cc figcaption{position:absolute;left:8px;bottom:8px;margin:0;font:600 12px/1 Inter,sans-serif;color:#0b0b0b;background:var(--y);padding:6px 8px}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:22px;border-top:1px solid var(--line)}
+.spec div{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}.spec span{display:block;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.cc{grid-template-columns:repeat(2,minmax(0,1fr))}.cc .p{grid-column:1/-1;grid-row:auto}.cc .tall{grid-row:auto}.cc .tall img{aspect-ratio:3/5}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cast4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:800px){.cast4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cast{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cast figcaption span{display:none}}
+</style>
+<section class="band dark" id="casting">
+  <div class="wrap">
+    <span class="tag"><span class="en">Casting</span><span class="uk">Кастинг</span></span>
+    <h2><span class="en">Three candidates for one role</span><span class="uk">Троє претендентів на одну роль</span></h2>
+    <p class="lead" style="margin:22px 0 34px"><span class="en">The brief: a friendly man in his fifties, fit and energetic, dark greying hair, clean shave, an expressive warm smile — the kind of man everyone at the market greets by name. Several AI “actors” auditioned at the same stalls before Marco was chosen and locked as a fixed character.</span><span class="uk">Бриф: привітний чоловік за п’ятдесят, підтягнутий і енергійний, темне сивіюче волосся, гладко поголений, виразна тепла усмішка — людина, яку на ринку всі вітають на ім’я. Кілька ШІ-«акторів» пройшли проби біля тих самих прилавків, перш ніж обрали Марко і зафіксували його як сталого персонажа.</span></p>
+    <div class="cast">
+      <figure class="actor"><img src="img/cast_a.webp" alt="" loading="lazy"><figcaption><b><span class="en">Candidate 1</span><span class="uk">Претендент 1</span></b><span class="en">Lean, stubbled, sharper</span><span class="uk">Сухорлявий, з щетиною, різкіший</span></figcaption></figure>
+      <figure class="actor"><img src="img/cast_b.webp" alt="" loading="lazy"><figcaption><b><span class="en">Candidate 2</span><span class="uk">Претендент 2</span></b><span class="en">Silver hair, softer and older</span><span class="uk">Сиве волосся, м’якший і старший</span></figcaption></figure>
+      <figure class="actor final"><img src="img/cast_c.webp" alt="" loading="lazy"><figcaption><b><span class="en">Chosen · Marco</span><span class="uk">Обрано · Марко</span></b><span class="en">Broad smile, the warmth we wanted</span><span class="uk">Широка усмішка, та сама теплота</span></figcaption></figure>
+    </div>
+    <div class="ccard" id="marco">
+      <h2 style="font-size:clamp(28px,3.6vw,40px)"><span class="en">Character card: Marco</span><span class="uk">Карта персонажа: Марко</span></h2>
+      <p style="color:var(--mute);margin-top:14px"><span class="en">One face from every side. The card fixed the look so Marco stayed the same person in every shot of the film.</span><span class="uk">Одне обличчя з усіх боків. Карта зафіксувала образ, щоб Марко залишався тією самою людиною в кожному кадрі фільму.</span></p>
+      <div class="cc">
+        <figure class="p"><img src="img/mc_portrait.webp" alt="Marco portrait" loading="lazy"><figcaption><span class="en">Portrait</span><span class="uk">Портрет</span></figcaption></figure>
+        <figure class="sq"><img src="img/mc_profile.webp" alt="" loading="lazy"><figcaption><span class="en">Profile</span><span class="uk">Профіль</span></figcaption></figure>
+        <figure class="sq"><img src="img/mc_34.webp" alt="" loading="lazy"><figcaption>3/4</figcaption></figure>
+        <figure class="sq"><img src="img/mc_back.webp" alt="" loading="lazy"><figcaption><span class="en">Back</span><span class="uk">Потилиця</span></figcaption></figure>
+        <figure class="wide"><img src="img/mc_ear.webp" alt="" loading="lazy"><figcaption><span class="en">Device close-up</span><span class="uk">Пристрій крупно</span></figcaption></figure>
+        <figure class="sq"><img src="img/mc_full.webp" alt="" loading="lazy" style="object-position:50% 30%"><figcaption><span class="en">Full length</span><span class="uk">На повний зріст</span></figcaption></figure>
+        <figure class="tall" style="grid-row:span 1"><img src="img/mc_fullfront.webp" alt="" loading="lazy" style="aspect-ratio:3/4"><figcaption><span class="en">Full length · market</span><span class="uk">Повний зріст · ринок</span></figcaption></figure>
+        <figure class="tall" style="grid-row:span 1"><img src="img/mc_fullback.webp" alt="" loading="lazy" style="aspect-ratio:3/4"><figcaption><span class="en">From behind · market</span><span class="uk">Зі спини · ринок</span></figcaption></figure>
+        <figure class="wide"><img src="img/mc_product.webp" alt="" loading="lazy" style="object-fit:contain;background:#fff"><figcaption><span class="en">Element · Reach Instant Fit BT</span><span class="uk">Елемент · Reach Instant Fit BT</span></figcaption></figure>
+      </div>
+      <div class="spec">
+        <div><span class="en">Age</span><span class="uk">Вік</span><b class="en">Mid-fifties</b><b class="uk">Близько п’ятдесяти п’яти</b></div>
+        <div><span class="en">Look</span><span class="uk">Зовнішність</span><b class="en">Dark greying hair, warm smile</b><b class="uk">Темне сивіюче волосся, тепла усмішка</b></div>
+        <div><span class="en">Wardrobe</span><span class="uk">Гардероб</span><b class="en">Sage linen shirt, white tee, chinos, white sneakers, canvas tote</b><b class="uk">Шавлієва лляна сорочка, біла футболка, чиноси, білі кеди, полотняна торба</b></div>
+        <div><span class="en">Device</span><span class="uk">Пристрій</span><b>Reach Instant Fit BT</b></div>
+      </div>
+    </div>
+    <div class="ccard" id="people">
+      <h2 style="font-size:clamp(28px,3.6vw,40px)"><span class="en">The people of the market</span><span class="uk">Люди ринку</span></h2>
+      <p style="color:var(--mute);margin-top:14px"><span class="en">Marco greets the same faces every morning, so the vendors were cast and fixed as characters too, each with their own stall, props and light.</span><span class="uk">Марко щоранку вітається з тими самими людьми, тож продавців теж підібрали й зафіксували як персонажів: кожен зі своїм прилавком, реквізитом і світлом.</span></p>
+      <div class="cast4">
+        <figure class="actor"><img src="img/v_veg.webp" alt="" loading="lazy"><figcaption><b><span class="en">The greengrocer</span><span class="uk">Продавець овочів</span></b><span class="en">Tomatoes and peppers, shot 03</span><span class="uk">Томати й перець, кадр 03</span></figcaption></figure>
+        <figure class="actor"><img src="img/v_baker.webp" alt="" loading="lazy"><figcaption><b><span class="en">The baker</span><span class="uk">Пекарка</span></b><span class="en">The morning coffee toast, shot 05</span><span class="uk">Ранковий «тост» кавою, кадр 05</span></figcaption></figure>
+        <figure class="actor"><img src="img/v_spice.webp" alt="" loading="lazy"><figcaption><b><span class="en">Mia · spices</span><span class="uk">Міа · спеції</span></b><span class="en">Multi-Voice Focus, shot 08</span><span class="uk">Multi-Voice Focus, кадр 08</span></figcaption></figure>
+        <figure class="actor"><img src="img/v_cheese.webp" alt="" loading="lazy"><figcaption><b><span class="en">Luca · cheese</span><span class="uk">Лука · сир</span></b><span class="en">The old friend, shots 09–10</span><span class="uk">Старий друг, кадри 09–10</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.stb{width:min(80vw,420px);margin:0}.stb img{aspect-ratio:16/9;object-fit:cover}
+.stb figcaption b{font-size:15px}
+</style>
+<section class="band" id="storyboard">
+  <div class="wrap">
+    <span class="tag"><span class="en">Storyboard</span><span class="uk">Сторіборд</span></span>
+    <div class="rowh">
+      <h2 style="flex:1 1 380px"><span class="en">Fifteen frames, six stages</span><span class="uk">П’ятнадцять кадрів, шість етапів</span></h2>
+      <div class="ctrl"><button data-sc="stbs" data-d="-1" aria-label="Previous">←</button><button data-sc="stbs" data-d="1" aria-label="Next">→</button></div>
+    </div>
+    <div class="scroller" id="stbs" tabindex="0"></div>
+  </div>
+</section>
+
+<style>
+.io{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cmp{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .out{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:var(--y);pointer-events:none}
+.cmp .bar::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;background:var(--y);color:#0b0b0b;font-weight:700}
+.cmp label{position:absolute;bottom:12px;font:700 14px/1 "Barlow Semi Condensed",Inter,sans-serif;padding:7px 10px;background:#0b0b0b;color:#fff;text-transform:uppercase}
+.cmp .li{left:12px}.cmp .lo{right:12px;background:var(--y);color:#0b0b0b}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.thumbs button{padding:0;border:0;background:none;cursor:pointer;position:relative;outline-offset:2px}
+.thumbs button img{aspect-ratio:16/9;object-fit:cover;opacity:.55;transition:opacity .2s}
+.thumbs button[aria-pressed=true] img,.thumbs button:hover img{opacity:1}
+.thumbs button[aria-pressed=true]{outline:3px solid var(--y)}
+.iotx h3{margin:6px 0 10px;font-size:28px}
+.steps{counter-reset:s;margin:24px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.steps li{padding:12px 0 12px 36px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:11px;width:24px;height:24px;display:grid;place-items:center;background:var(--y);color:#0b0b0b;font:700 13px/1 Inter}
+@media(max-width:900px){.io{grid-template-columns:1fr}}
+.gob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);margin-top:clamp(56px,7vw,96px);padding-top:40px;border-top:1px solid var(--line);align-items:start}
+.gob h3{font-size:clamp(26px,3vw,36px);margin-bottom:16px}.gob p{font-size:16px}
+.moral{border-left:4px solid var(--y);padding-left:14px;font-weight:600}
+.gfig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gfig figure{margin:0}
+.gfig img,.gfig video{aspect-ratio:68/66;object-fit:cover}
+.gseq{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.gseq img{aspect-ratio:68/66}
+.g3{grid-column:3;grid-row:1}.g3 img{outline:3px solid var(--y);outline-offset:-3px}
+@media(max-width:600px){.gfig{grid-template-columns:1fr 1fr}.g3{grid-column:auto;grid-row:auto}}
+@media(max-width:900px){.gob{grid-template-columns:1fr}}
+
+</style>
+<section class="band dark" id="frames">
+  <div class="wrap">
+    <span class="tag"><span class="en">Frame by frame</span><span class="uk">Покадрово</span></span>
+    <h2 style="margin-bottom:34px"><span class="en">Every shot built from an <span style="color:var(--y)">In</span> and an <span style="color:var(--y)">Out</span></span><span class="uk">Кожен кадр зібраний з <span style="color:var(--y)">In</span> та <span style="color:var(--y)">Out</span></span></h2>
+    <div class="io">
+      <div>
+        <div class="cmp" id="cmp"><img class="in" alt=""><img class="out" alt=""><div class="bar"></div><label class="li">In</label><label class="lo">Out</label><input type="range" min="0" max="100" value="50" aria-label="Compare In and Out"></div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="iotx">
+        <p style="color:var(--mute);margin:0" id="ionum"></p>
+        <h3 id="iotitle"></h3>
+        <p id="iodesc"></p>
+        <ol class="steps">
+          <li><span class="en">Marco, the market and the product were fixed as characters and elements in Magnific, so every frame shares one face, one device and one light.</span><span class="uk">Марко, ринок і продукт зафіксовані в Magnific як персонажі та елементи, тож у кожному кадрі те саме обличчя, той самий пристрій і те саме світло.</span></li>
+          <li><span class="en">For each shot an In frame (start) and an Out frame (end) were generated and refined as stills until the acting and composition were right.</span><span class="uk">Для кожного шоту генерувалися кадр In (початок) і кадр Out (кінець) і доводилися як статичні кадри, доки гра й композиція не ставали правильними.</span></li>
+          <li><span class="en">The video model animated the motion between the two, mostly Kling 3.0, with Seedance and Wan for special cases and Topaz for upscaling.</span><span class="uk">Відеомодель анімувала рух між ними: здебільшого Kling 3.0, для окремих випадків Seedance і Wan, для апскейлу Topaz.</span></li>
+          <li><span class="en">The whole production lived in one Magnific Space: 10 pages, 800+ nodes, about 430 images and clips.</span><span class="uk">Усе виробництво жило в одному просторі Magnific: 10 сторінок, понад 800 нод, близько 430 зображень і кліпів.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="gob" id="shot11">
+      <div class="gtx">
+        <span class="tag"><span class="en">Behind the scenes</span><span class="uk">За лаштунками</span></span>
+        <h3><span class="en">Shot 11: “the market goblin”</span><span class="uk">Кадр 11: «ринковий гоблін»</span></h3>
+        <p><span class="en">In shot 11 Marco walks into an empty aisle and his phone lights up. Yet in take after take, a strange little figure kept appearing between the stalls: short, limping, slightly monstrous, hobbling straight down the aisle. Prompts were rewritten again and again (“no people in the central aisle”), and nothing helped. Fourteen takes, in a few hours that felt like a week and made the hair stand on end.</span><span class="uk">У кадрі 11 Марко заходить у порожній прохід, і в нього засвічується телефон. Але дубль за дублем між прилавками з’являвся дивний маленький персонаж: низенький, кульгавий, трохи монстр, що шкандибав просто по проходу. Промпти переписувалися знову й знову («у центральному проході не повинно бути людей»), і ніщо не допомагало. Чотирнадцять дублів — за кілька годин, що тягнулися, мов тиждень, і від яких волосся ставало дибки.</span></p>
+        <p><span class="en">The culprit was in the In frame. Behind a flower stall, barely visible, stuck out a fragment of a body: a green head-like plant on a beige, sack-like torso. The video model saw a person and did what it does best: it finished the creature and made it walk. No prompt could argue with the picture. Once the In frame was cleaned up, the goblin vanished and the shot worked.</span><span class="uk">Винуватець ховався у вхідному кадрі. З-за квіткового прилавка ледь помітно стирчав фрагмент тіла: зелена «голова»-рослина на бежевому, схожому на мішок тулубі. Відеомодель побачила людину й зробила те, що вміє найкраще: дорисувала істоту і змусила її йти. Жоден промпт не міг переспорити картинку. Щойно вхідний кадр виправили, гоблін зник, і кадр запрацював.</span></p>
+        <p class="moral"><span class="en">Lesson: the In frame is a contract. The model trusts the picture more than the words.</span><span class="uk">Урок: вхідний кадр — це контракт. Модель довіряє картинці більше, ніж словам.</span></p>
+      </div>
+      <div class="gfig">
+        <figure class="g1"><img src="img/m11_in_bad.webp" alt="" loading="lazy"><figcaption><b><span class="en">The In frame</span><span class="uk">Вхідний кадр</span></b><span class="en">The fragment behind the stall</span><span class="uk">Фрагмент за прилавком</span></figcaption></figure>
+        <figure class="g2"><video src="v/m11_bad.mp4" poster="img/m11_seq3.webp" autoplay muted loop playsinline></video><figcaption><b><span class="en">What the model made of it</span><span class="uk">Що з нього зробила модель</span></b><span class="en">One of the fourteen takes</span><span class="uk">Один із чотирнадцяти дублів</span></figcaption></figure>
+        <div class="gseq"><img src="img/m11_seq1.webp" alt="" loading="lazy"><img src="img/m11_seq2.webp" alt="" loading="lazy"><img src="img/m11_seq3.webp" alt="" loading="lazy"><img src="img/m11_seq4.webp" alt="" loading="lazy"></div>
+        <figure class="g3"><img src="img/m11_in_good.webp" alt="" loading="lazy"><figcaption><b><span class="en">Fixed In frame</span><span class="uk">Виправлений вхідний кадр</span></b><span class="en">The aisle without the stowaway</span><span class="uk">Прохід без «зайця»</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.kit{display:flex;gap:16px;align-items:flex-start;margin-top:40px}
+.kit figure{margin:0;flex:0.8 1 0}.kit .wide{flex:1.7778 1 0}.kit video{background:#000;width:100%}
+.kit .wide video{aspect-ratio:16/9}.kit .v45 video{aspect-ratio:4/5;object-fit:cover}
+@media(max-width:900px){.kit{flex-wrap:wrap}.kit .wide{flex:1 1 100%}.kit .v45{flex:1 1 0}}
+.kvhead{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline}
+.kvhead p{margin:0;color:var(--mute)}
+.kvs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.kvs img{aspect-ratio:16/9;object-fit:cover}
+@media(max-width:700px){.kvs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="kit">
+  <div class="wrap">
+    <span class="tag"><span class="en">Campaign kit</span><span class="uk">Комплект кампанії</span></span>
+    <h2><span class="en">One shoot, every format</span><span class="uk">Одна зйомка, усі формати</span></h2>
+    <p class="lead" style="margin-top:22px"><span class="en">A complete set of films for the launch: the 30-second main film for 16:9, two 6-second social cuts in vertical 4:5 for Facebook and Instagram, and a pre-launch teaser. Key visuals came out of the same production.</span><span class="uk">Повний комплект роликів для запуску: основний 30-секундний фільм 16:9, два 6-секундні ролики для соцмереж у вертикальному форматі 4:5 для Facebook та Instagram і тизер перед запуском. Кадри для KV взято з тих самих кадрів.</span></p>
+    <div class="kit">
+      <figure class="wide"><video src="v/main.mp4" poster="img/poster_main.webp" controls preload="none" playsinline></video><figcaption><b><span class="en">Main film</span><span class="uk">Основний ролик</span></b>30″ · 16:9</figcaption></figure>
+      <figure class="v45"><video src="v/teaser.mp4" poster="img/poster_teaser.webp" controls preload="none" playsinline muted></video><figcaption><b><span class="en">Teaser</span><span class="uk">Тизер</span></b><span class="en">Pre-launch · 4:5</span><span class="uk">Перед запуском · 4:5</span></figcaption></figure>
+      <figure class="v45"><video src="v/some1.mp4" poster="img/poster_some1.webp" controls preload="none" playsinline></video><figcaption><b>Social #1</b>6″ · 4:5</figcaption></figure>
+      <figure class="v45"><video src="v/some2.mp4" poster="img/poster_some2.webp" controls preload="none" playsinline></video><figcaption><b>Social #2</b>6″ · 4:5</figcaption></figure>
+    </div>
+    <div class="kvhead">
+      <h3><span class="en">Key visuals</span><span class="uk">Ключові візуали</span></h3>
+      <p><span class="en">A series of stills was also produced for the campaign’s print and digital materials.</span><span class="uk">Також було створено серію зображень для друкованих і цифрових матеріалів кампанії.</span></p>
+    </div>
+    <div class="kvs" id="kvs"></div>
+  </div>
+</section>
+
+<style>
+.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.credits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:28px;border-top:1px solid var(--line)}
+.credits div{padding:14px 0;border-bottom:1px solid var(--line)}.credits span{display:block;font-size:13px;color:var(--mute)}.credits b{font-weight:600}
+footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:800px){.prod{grid-template-columns:1fr}}
+@media(max-width:480px){.credits{grid-template-columns:1fr}}
+</style>
+<section class="band dark" id="credits">
+  <div class="wrap prod">
+    <div class="yframe"><img src="img/product.webp" alt="REXTON Reach Instant Fit BT" loading="lazy"></div>
+    <div>
+      <span class="tag"><span class="en">Credits</span><span class="uk">Титри</span></span>
+      <h2>Reach Instant Fit BT</h2>
+      <p class="lead" style="margin-top:22px"><span class="en">Rexton’s first Instant Fit device combining Bluetooth connectivity with Multi-Voice Focus technology.</span><span class="uk">Перший пристрій Rexton формату Instant Fit, що поєднує Bluetooth-з’єднання з технологією Multi-Voice Focus.</span></p>
+      <div class="credits">
+        <div><span class="en">Director · AI production</span><span class="uk">Режисер · ШІ-виробництво</span><b>Andrey Timoschuk</b></div>
+        <div><span class="en">Script</span><span class="uk">Сценарій</span><b><span class="en">Developed with a copywriter for this campaign</span><span class="uk">Розроблено з копірайтером для кампанії</span></b></div>
+        <div><span class="en">Client</span><span class="uk">Клієнт</span><b>REXTON · WS Audiology</b></div>
+        <div><span class="en">Agency</span><span class="uk">Агенція</span><b>Locaria</b></div>
+        <div><span class="en">Images · characters · elements</span><span class="uk">Зображення · персонажі · елементи</span><b>Magnific</b></div>
+        <div><span class="en">Video</span><span class="uk">Відео</span><b>Kling 3.0 · Seedance · Topaz</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><span>REXTON · Marco · Morning Ritual · 2026</span><span class="en">AI-generated film. Case study by Andrey Timoschuk.</span><span class="uk">Фільм згенеровано ШІ. Кейс Андрія Тимощука.</span></footer>
+
+<script>
+{
+const S=[
+ ['stb03a','01','Early morning light. Marco starts his day at a local food truck.','Ранкове світло. Марко починає день біля фудтраку.'],
+ ['stb03b','02','He grabs a fresh coffee, takes a sip and heads into the market.','Бере свіжу каву, робить ковток і йде на ринок.'],
+ ['stb04a','03','The camera finds Marco in the crowd; he stops by the tomato stall.','Камера знаходить Марко в натовпі; він зупиняється біля томатів.'],
+ ['stb04b','04','Close-up on his hands. “Sometimes, one small detail.”','Крупно руки. «Іноді — одна маленька деталь».'],
+ ['stb05a','05','The baker raises his coffee cup in a quiet toast.','Пекар мовчки піднімає чашку кави, мов тост.'],
+ ['stb05b','06','Marco raises his own. “Lets you Move On.”','Марко піднімає свою. «Lets you Move On».'],
+ ['stb06a','07A','Marco close-up. “The new Rexton Reach Instant Fit BT.”','Марко крупно. «The new Rexton Reach Instant Fit BT».'],
+ ['stb06b','07B','A ray of morning light catches the device. He never touches it.','Ранковий промінь торкається пристрою. Марко його не чіпає.'],
+ ['stb07a','08','At the spice counter. “Rely On Multi-Voice Focus.”','Біля прилавка зі спеціями. «Rely On Multi-Voice Focus».'],
+ ['stb07b','09','The cheesemonger calls his name from the next aisle.','Сировар гукає його з сусіднього ряду.'],
+ ['stb08a','10A','Old friends. “Even with background noise.”','Старі друзі. «Even with background noise».'],
+ ['stb08b','10B','Marco walks up; they strike up a lively conversation.','Марко підходить; починається жвава розмова.'],
+ ['stb09a','11','Coffee in one hand, bags in the other. The phone lights up.','Кава в одній руці, сумки в іншій. Світиться телефон.'],
+ ['stb09b','12','“Play On with seamless connectivity.”','«Play On with seamless connectivity».'],
+ ['stb10a','13A','Talking and laughing, clearly hands-free.','Говорить і сміється, вочевидь без рук.'],
+ ['stb11a','14A','“For calls and media streaming.”','«For calls and media streaming».'],
+ ['stb12a','15','He walks out into the morning light, almost dancing.','Він виходить у ранкове світло, майже танцюючи.'],
+ ['stb13a','Demo','The product emerges from darkness with the title card.','Продукт з’являється з темряви разом із титром.'],
+ ['stb14b','Logo','REXTON logo with the animated yellow frame.','Логотип REXTON в анімованій жовтій рамці.']];
+const IO=[
+ ['001','Opening','Відкриття','The market at sunrise: the food truck, the stalls, Marco walking in.','Ринок на світанку: фудтрак, прилавки, Марко заходить у кадр.'],
+ ['002','Coffee','Кава','A hand-off at the truck window becomes the first sip.','Кава з віконця фудтраку стає першим ковтком.'],
+ ['03','Tomatoes','Томати','A passer-by clears the frame and reveals Marco at the stall.','Перехожий виходить із кадру й відкриває Марко біля прилавка.'],
+ ['07','Instant Fit','Instant Fit','The morning light slides across the ear and finds the device.','Ранкове світло ковзає по вуху й знаходить пристрій.'],
+ ['08-5','Multi-Voice','Multi-Voice','Talking to the spice vendor while a friend waves from behind.','Розмова з продавчинею спецій, поки друг махає ззаду.'],
+ ['10','Old friends','Старі друзі','The cheesemonger greets Marco, who steps into the shot.','Сировар вітає Марко, який входить у кадр.'],
+ ['13','Hands full','Повні руки','Coffee in one hand, herbs and bags in the other.','Кава в одній руці, зелень і сумки в іншій.'],
+ ['14','The call','Дзвінок','A hands-free call, mid-laugh, coffee still in hand.','Дзвінок без рук, на півсміху, кава досі в руці.'],
+ ['stage-01-frame-01','Street','Вулиця','An alternative opening: the city street leading to the truck.','Альтернативний початок: міська вулиця, що веде до фудтраку.']];
+const KV=['kv03','kv04','kv07','kv08','kv09','kv10','kv11','kv13'];
+const L=()=>document.body.dataset.l==='uk'?1:0;
+const stbs=document.getElementById('stbs');
+stbs.innerHTML=S.map(s=>`<figure class="stb"><img src="img/${s[0]}.webp" alt="" loading="lazy"><figcaption><b>Frame ${s[1]}</b><span class="en">${s[2]}</span><span class="uk">${s[3]}</span></figcaption></figure>`).join('');
+document.getElementById('kvs').innerHTML=KV.map(k=>`<img src="img/${k}.webp" alt="Key visual" loading="lazy">`).join('');
+const cmp=document.getElementById('cmp'),th=document.getElementById('thumbs');
+th.innerHTML=IO.map((p,i)=>`<button aria-pressed="${i?'false':'true'}" data-i="${i}" aria-label="${p[1]}"><img src="img/io_${p[0]}-out.webp" alt="" loading="lazy"></button>`).join('');
+let cur=0;
+function show(i){cur=i;const p=IO[i];cmp.querySelector('.in').src=`img/io_${p[0]}-in.webp`;cmp.querySelector('.out').src=`img/io_${p[0]}-out.webp`;
+ const u=L();document.getElementById('ionum').textContent=(u?'Шот ':'Shot ')+(i+1)+' / '+IO.length;document.getElementById('iotitle').textContent=p[1+u];document.getElementById('iodesc').textContent=p[3+u];
+ th.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));}
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+const rng=cmp.querySelector('input');rng.addEventListener('input',()=>cmp.style.setProperty('--x',rng.value+'%'));
+show(0);
+document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById(b.dataset.sc);s.scrollBy({left:+b.dataset.d*s.clientWidth*.8,behavior:'smooth'})}));
+document.querySelectorAll('.scroller').forEach(s=>s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();s.scrollBy({left:(e.key==='ArrowRight'?1:-1)*s.clientWidth*.8,behavior:'smooth'})}}));
+function setL(l){document.body.dataset.l=l;document.documentElement.lang=l==='uk'?'uk':'en';document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));try{localStorage.setItem('rx-l',l)}catch(e){}show(cur)}
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>setL(b.dataset.set)));
+let saved='en';try{saved=localStorage.getItem('rx-l')||'en'}catch(e){}setL(saved);
+const nav=document.getElementById('nav');const onS=()=>nav.classList.toggle('on',scrollY>innerHeight*.6);addEventListener('scroll',onS,{passive:true});onS();
+}
+</script>
+</body>
+</html>
