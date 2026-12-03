@@ -40,72 +40,91 @@ body[data-l=uk] .en,body:not([data-l=uk]) .uk{display:none!important}
 .links a{color:inherit;text-decoration:none;opacity:.85}.links a:hover{opacity:1;text-decoration:underline}
 .lang{display:flex;border:1px solid currentColor}.lang button{font:600 12px/1 Inter;padding:8px 10px;min-height:32px;background:none;border:0;color:inherit;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--y);color:#0b0b0b}
-@media(max-width:860px){.links{display:none}.lang{margin-left:auto}}
+.wbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;background:var(--y);color:#0b0b0b;font:700 13px/1 Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.wbtn:hover{filter:brightness(.95)}
+@media(max-width:860px){.links{display:none}.wbtn{margin-left:auto}}
 </style>
 <nav class="nav" id="nav">
   <a class="logo" href="#top">REXTON</a>
   <div class="links">
-    <a href="#film"><span class="en">Film</span><span class="uk">Фільм</span></a>
-    <a href="#story"><span class="en">Story</span><span class="uk">Історія</span></a>
+        <a href="#story"><span class="en">Story</span><span class="uk">Історія</span></a>
     <a href="#concepts"><span class="en">Concepts</span><span class="uk">Концепції</span></a>
     <a href="#casting"><span class="en">Casting</span><span class="uk">Кастинг</span></a>
     <a href="#frames"><span class="en">Frame by frame</span><span class="uk">Покадрово</span></a>
     <a href="#kit"><span class="en">Campaign kit</span><span class="uk">Комплект</span></a>
   </div>
+  <a class="wbtn" href="#top" id="wbtn"><span class="en">▶ Watch the film</span><span class="uk">▶ Дивитися фільм</span></a>
   <div class="lang" role="group" aria-label="Language"><button data-set="en" aria-pressed="true">EN</button><button data-set="uk" aria-pressed="false">UA</button></div>
 </nav>
 
 <style>
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;background:#0b0b0b;color:#fff;overflow:hidden}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,.75) 100%)}
-.hcopy{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(40px,7vh,90px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;max-width:1440px;width:100%;margin:0 auto}
-.frame{border:4px solid var(--y);padding:clamp(18px,2.5vw,30px) clamp(20px,3vw,36px);width:fit-content}
-.frame h1{font-size:clamp(44px,8vw,104px)}
-.rot{display:block;position:relative;color:#fff;height:1.06em;overflow:hidden}
-.rot span{position:absolute;left:0;top:0;white-space:nowrap;transform:translateY(110%);animation:w 4.2s cubic-bezier(.8,0,.2,1) infinite}
-.rot span:nth-child(2){animation-delay:1.4s}.rot span:nth-child(3){animation-delay:2.8s}
-@keyframes w{0%{transform:translateY(110%)}8%,33.3%{transform:translateY(0)}41.3%,100%{transform:translateY(-110%)}}
-@media (prefers-reduced-motion:reduce){.rot span:first-child{transform:none}}
-.fit{color:var(--y);display:block}
-.hmeta{font-size:15px;max-width:34ch;opacity:.92}
-.hmeta b{display:block;font:700 20px/1.2 "Barlow Semi Condensed",Inter,sans-serif;text-transform:uppercase;margin-bottom:6px}
-@media(max-width:760px){.hcopy{grid-template-columns:1fr}}
+.hero{background:#0b0b0b;color:#f3f3f0;padding:clamp(76px,9vh,96px) max(5vw,16px) clamp(36px,5vw,64px)}
+.hwrap{max-width:max(min(1360px,calc((100svh - 300px)*1.7778)),760px);margin:0 auto}
+.htop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:clamp(18px,2.5vw,30px)}
+.eyebrow{color:var(--y);font:600 14px/1.3 Inter,sans-serif;margin-bottom:10px}
+.hero h1{font-size:clamp(44px,5.2vw,80px)}.hero h1 .sub{color:#8f8f8a;font-weight:600}
+.hmeta2{display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:#a5a5a0}.hmeta2 b{display:block;color:#f3f3f0;font-weight:600}
+.player{position:relative;aspect-ratio:16/9;background:#000;border:4px solid var(--y)}
+.player video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.pover{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.14);border:0;cursor:pointer;padding:0;color:#fff}
+.pover .pb{width:clamp(72px,8vw,104px);aspect-ratio:1;border-radius:50%;background:var(--y);display:grid;place-items:center;box-shadow:0 12px 40px rgba(0,0,0,.35);transition:transform .2s}
+.pover:hover .pb{transform:scale(1.06)}
+.pover .pb::after{content:"";border-left:clamp(22px,2.4vw,32px) solid #0b0b0b;border-top:clamp(13px,1.5vw,19px) solid transparent;border-bottom:clamp(13px,1.5vw,19px) solid transparent;margin-left:8px}
+.pover .pl{position:absolute;left:16px;bottom:14px;font:600 14px/1 Inter,sans-serif;background:#0b0b0b;padding:8px 11px}
+.player.on .pover{display:none}
+.vfs{position:relative}
+.fsb{position:absolute;top:10px;right:10px;z-index:4;width:44px;height:44px;border:0;background:rgba(11,11,11,.72);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.fsb svg{width:22px;height:22px}.fsb:hover{background:var(--y);color:#0b0b0b}
+.vfs.fs{position:fixed!important;inset:0;z-index:9999;background:#000;border:0!important;aspect-ratio:auto!important;max-width:none;margin:0;display:flex;align-items:center;justify-content:center}
+.vfs.fs video{width:100%!important;height:100%!important;object-fit:contain!important;aspect-ratio:auto!important}
+.vfs.fs .pover{display:none}
+body.nofs{overflow:hidden}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #262624;margin-top:28px}
+.facts div{padding:16px 18px 0 0}.facts b{display:block;font:800 28px/1 "Barlow Semi Condensed",Inter,sans-serif;color:var(--y)}.facts span{font-size:14px;color:#a5a5a0}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.hmeta2{gap:18px}}
+@media(max-width:860px){.hero{padding-top:92px}}
+.made{background:#fff;color:#0b0b0b;--mute:#5d5d5a;--line:#e6e6e1;--ink:#0b0b0b;padding:clamp(48px,6vw,88px) max(5vw,16px) 0}
+.made .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 56px;align-items:end;padding-bottom:clamp(20px,3vw,36px);border-bottom:4px solid var(--y)}
+.made h2{font-size:clamp(40px,6vw,76px)}.made p{margin:0;color:var(--mute)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.toc a{font:600 14px/1 Inter;color:#0b0b0b;text-decoration:none;border:1px solid #d8d8d2;padding:10px 12px}.toc a:hover{background:var(--y);border-color:var(--y)}
+@media(max-width:800px){.made .wrap{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .made{background:#0b0b0b;color:#f3f3f0;--mute:#a5a5a0;--line:#262624;--ink:#f3f3f0}:root:not([data-theme=light]) .toc a{color:#f3f3f0;border-color:#333}}
+:root[data-theme=dark] .made{background:#0b0b0b;color:#f3f3f0;--mute:#a5a5a0;--ink:#f3f3f0}:root[data-theme=dark] .toc a{color:#f3f3f0;border-color:#333}
 </style>
 <header class="hero" id="top">
-  <video src="v/hero.mp4" poster="img/poster_hero.webp" autoplay muted loop playsinline aria-hidden="true"></video>
-  <div class="hcopy">
-    <div class="frame">
-      <h1><span class="fit">Instant Fit.</span><span class="rot"><span>Move On.</span><span>Play On.</span><span>Rely On.</span></span></h1>
+  <div class="hwrap">
+    <div class="htop">
+      <div>
+        <div class="eyebrow">REXTON Reach Instant Fit BT · 2026</div>
+        <h1>Marco <span class="sub">· Morning Ritual</span></h1>
+      </div>
+      <div class="hmeta2">
+        <div><b><span class="en">50″ film · 16:9</span><span class="uk">Фільм 50″ · 16:9</span></b><span class="en">AI-generated</span><span class="uk">Згенеровано ШІ</span></div>
+        <div><b>Andrey Timoschuk</b><span class="en">Director · AI production</span><span class="uk">Режисер · ШІ-виробництво</span></div>
+      </div>
     </div>
-    <div class="hmeta">
-      <b>Marco · Morning Ritual</b>
-      <span class="en">AI-generated campaign film for REXTON Reach Instant Fit BT, 2026. A case study: the story, the roads not taken, casting, and how it was built shot by shot.</span>
-      <span class="uk">ШІ-кампанія для REXTON Reach Instant Fit BT, 2026. Кейс: історія, варіанти, від яких відмовились, кастинг і покадрова робота над фільмом.</span>
+    <div class="player" id="film">
+      <video id="filmv" src="v/main.mp4" poster="img/poster_main.webp" preload="metadata" playsinline></video>
+      <button class="pover" id="pover" aria-label="Play the film"><span class="pb"></span><span class="pl"><span class="en">▶ Watch with sound · 0:50</span><span class="uk">▶ Дивитися зі звуком · 0:50</span></span></button>
+    </div>
+    <div class="facts">
+      <div><b>50″</b><span class="en">main film, 16:9</span><span class="uk">основний ролик, 16:9</span></div>
+      <div><b>4</b><span class="en">films in the campaign kit</span><span class="uk">ролики в комплекті кампанії</span></div>
+      <div><b>3</b><span class="en">script concepts</span><span class="uk">концепції сценарію</span></div>
+      <div><b>10</b><span class="en">pages of the Magnific Space</span><span class="uk">сторінок у просторі Magnific</span></div>
     </div>
   </div>
 </header>
 
-<style>
-.film video{background:#000;aspect-ratio:16/9}
-.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:end;margin-bottom:28px}
-.fhead p{color:var(--mute);margin:0}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:28px}
-.facts div{padding:18px 18px 0 0}.facts b{display:block;font:800 30px/1 "Barlow Semi Condensed",Inter,sans-serif;color:var(--y)}.facts span{font-size:14px;color:var(--mute)}
-@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="band dark film" id="film">
+<section class="made" id="made">
   <div class="wrap">
-    <div class="fhead">
-      <h2><span class="en">The film</span><span class="uk">Фільм</span></h2>
-      <p><span class="en">Main video · 16:9 · with sound</span><span class="uk">Основний ролик · 16:9 · зі звуком</span></p>
-    </div>
-    <video src="v/main.mp4" poster="img/poster_main.webp" controls preload="metadata" playsinline></video>
-    <div class="facts">
-      <div><b>30″</b><span class="en">main film, 16:9</span><span class="uk">основний ролик, 16:9</span></div>
-      <div><b>4</b><span class="en">films in the campaign kit</span><span class="uk">ролики в комплекті кампанії</span></div>
-      <div><b>3</b><span class="en">script concepts</span><span class="uk">концепції сценарію</span></div>
-      <div><b>10</b><span class="en">pages of the Magnific Space</span><span class="uk">сторінок у просторі Magnific</span></div>
+    <h2><span class="en">How it was made</span><span class="uk">Як зроблено фільм</span></h2>
+    <div>
+      <p><span class="en">The rest of this page is the making of: the story, the scripts that didn’t make it, casting, the shot-by-shot process and the full campaign kit.</span><span class="uk">Далі на сторінці — як створювався фільм: історія, сценарії, які не пішли в роботу, кастинг, покадрова робота і повний комплект кампанії.</span></p>
+      <div class="toc">
+        <a href="#story"><span class="en">Story</span><span class="uk">Історія</span></a><a href="#continuity"><span class="en">Continuity</span><span class="uk">Продовження</span></a><a href="#concepts"><span class="en">Concepts</span><span class="uk">Концепції</span></a><a href="#casting"><span class="en">Casting</span><span class="uk">Кастинг</span></a><a href="#storyboard"><span class="en">Storyboard</span><span class="uk">Сторіборд</span></a><a href="#frames"><span class="en">Frame by frame</span><span class="uk">Покадрово</span></a><a href="#shot11"><span class="en">Behind the scenes</span><span class="uk">За лаштунками</span></a><a href="#kit"><span class="en">Campaign kit</span><span class="uk">Комплект</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -115,6 +134,15 @@ body[data-l=uk] .en,body:not([data-l=uk]) .uk{display:none!important}
 .lines{display:grid;gap:0;margin-top:28px;border-top:1px solid var(--line)}
 .lines div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
 .lines b{font:700 19px/1.2 "Barlow Semi Condensed",Inter,sans-serif;text-transform:uppercase}
+.sframe{display:inline-block;background:#0b0b0b;padding:clamp(14px,2vw,22px);margin-top:28px}
+.frame{border:4px solid var(--y);padding:clamp(14px,2vw,22px) clamp(18px,2.4vw,28px)}
+.frame .fl{font:800 clamp(34px,4.6vw,60px)/1.02 "Barlow Semi Condensed",Inter,sans-serif;text-transform:uppercase;margin:0}
+.fit{color:var(--y);display:block}
+.rot{display:block;position:relative;color:#fff;height:1.06em;overflow:hidden;min-width:5.2em}
+.rot span{position:absolute;left:0;top:0;white-space:nowrap;transform:translateY(110%);animation:w 4.2s cubic-bezier(.8,0,.2,1) infinite}
+.rot span:nth-child(2){animation-delay:1.4s}.rot span:nth-child(3){animation-delay:2.8s}
+@keyframes w{0%{transform:translateY(110%)}8%,33.3%{transform:translateY(0)}41.3%,100%{transform:translateY(-110%)}}
+@media (prefers-reduced-motion:reduce){.rot span:first-child{transform:none}}
 .yframe{position:relative}.yframe::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:4px solid var(--y);z-index:0}.yframe img{position:relative;z-index:1}
 @media(max-width:860px){.two{grid-template-columns:1fr}}
 @media(max-width:480px){.lines div{grid-template-columns:1fr;gap:2px}}
@@ -125,7 +153,8 @@ body[data-l=uk] .en,body:not([data-l=uk]) .uk{display:none!important}
       <span class="tag"><span class="en">The story</span><span class="uk">Історія</span></span>
       <h2><span class="en">A family dinner begins at the market</span><span class="uk">Сімейна вечеря починається на ринку</span></h2>
       <p class="lead" style="margin-top:22px"><span class="en">Marco is in his fifties: warm, fit, known to everyone by name. Every morning he goes to the market to pick produce for his grandkids and to catch up with the people he has known for years. The device just stays in his ear, and the whole morning plays out around it.</span><span class="uk">Марко за п’ятдесят: теплий, енергійний, його всі знають на ім’я. Щоранку він іде на ринок обрати продукти для онуків і поговорити з людьми, яких знає роками. Пристрій просто сидить у вусі, а весь ранок розгортається довкола нього.</span></p>
-      <p><span class="en">The script was developed together with a copywriter specifically for this campaign. Each beat of the story carries one product feature, and the campaign line holds the structure: “Instant Fit” never changes, while the second line rotates.</span><span class="uk">Сценарій розроблено разом із копірайтером спеціально для цієї кампанії. Кожен поворот історії несе одну властивість продукту, а рядок кампанії тримає структуру: «Instant Fit» не змінюється, а другий рядок змінюється.</span></p>
+      <p><span class="en">The script is original: it was created specifically for this campaign by the creative team. Each beat of the story carries one product feature, and the campaign line holds the structure: “Instant Fit” never changes, while the second line rotates.</span><span class="uk">Сценарій оригінальний: його створила креативна команда спеціально для цієї кампанії. Кожен поворот історії несе одну властивість продукту, а рядок кампанії тримає структуру: «Instant Fit» не змінюється, а другий рядок змінюється.</span></p>
+      <div class="sframe" aria-label="Campaign line: Instant Fit. Move On. Play On. Rely On."><div class="frame"><p class="fl"><span class="fit">Instant Fit.</span><span class="rot"><span>Move On.</span><span>Play On.</span><span>Rely On.</span></span></p></div></div>
       <div class="lines">
         <div><b>Move On</b><span class="en">Instant Fit — ready to wear the moment you need it. A ray of morning light finds the device in Marco’s ear. He never touches it.</span><span class="uk">Instant Fit — готовий до носіння одразу. Ранковий промінь знаходить пристрій у вусі Марко. Він його навіть не торкається.</span></div>
         <div><b>Rely On</b><span class="en">Multi-Voice Focus — a loud market, a friend calling from the next stall, every voice caught.</span><span class="uk">Multi-Voice Focus — гучний ринок, друг гукає з сусіднього ряду, і чути кожен голос.</span></div>
@@ -250,7 +279,6 @@ figcaption b{display:block;color:var(--ink);font:700 17px/1.2 "Barlow Semi Conde
         <figure class="sq"><img src="img/mc_full.webp" alt="" loading="lazy" style="object-position:50% 30%"><figcaption><span class="en">Full length</span><span class="uk">На повний зріст</span></figcaption></figure>
         <figure class="tall" style="grid-row:span 1"><img src="img/mc_fullfront.webp" alt="" loading="lazy" style="aspect-ratio:3/4"><figcaption><span class="en">Full length · market</span><span class="uk">Повний зріст · ринок</span></figcaption></figure>
         <figure class="tall" style="grid-row:span 1"><img src="img/mc_fullback.webp" alt="" loading="lazy" style="aspect-ratio:3/4"><figcaption><span class="en">From behind · market</span><span class="uk">Зі спини · ринок</span></figcaption></figure>
-        <figure class="wide"><img src="img/mc_product.webp" alt="" loading="lazy" style="object-fit:contain;background:#fff"><figcaption><span class="en">Element · Reach Instant Fit BT</span><span class="uk">Елемент · Reach Instant Fit BT</span></figcaption></figure>
       </div>
       <div class="spec">
         <div><span class="en">Age</span><span class="uk">Вік</span><b class="en">Mid-fifties</b><b class="uk">Близько п’ятдесяти п’яти</b></div>
@@ -373,9 +401,9 @@ figcaption b{display:block;color:var(--ink);font:700 17px/1.2 "Barlow Semi Conde
   <div class="wrap">
     <span class="tag"><span class="en">Campaign kit</span><span class="uk">Комплект кампанії</span></span>
     <h2><span class="en">One shoot, every format</span><span class="uk">Одна зйомка, усі формати</span></h2>
-    <p class="lead" style="margin-top:22px"><span class="en">A complete set of films for the launch: the 30-second main film for 16:9, two 6-second social cuts in vertical 4:5 for Facebook and Instagram, and a pre-launch teaser. Key visuals came out of the same production.</span><span class="uk">Повний комплект роликів для запуску: основний 30-секундний фільм 16:9, два 6-секундні ролики для соцмереж у вертикальному форматі 4:5 для Facebook та Instagram і тизер перед запуском. Кадри для KV взято з тих самих кадрів.</span></p>
+    <p class="lead" style="margin-top:22px"><span class="en">A complete set of films for the launch: the 50-second main film for 16:9, two 6-second social cuts in vertical 4:5 for Facebook and Instagram, and a pre-launch teaser. Key visuals came out of the same production.</span><span class="uk">Повний комплект роликів для запуску: основний 50-секундний фільм 16:9, два 6-секундні ролики для соцмереж у вертикальному форматі 4:5 для Facebook та Instagram і тизер перед запуском. Кадри для KV взято з тих самих кадрів.</span></p>
     <div class="kit">
-      <figure class="wide"><video src="v/main.mp4" poster="img/poster_main.webp" controls preload="none" playsinline></video><figcaption><b><span class="en">Main film</span><span class="uk">Основний ролик</span></b>30″ · 16:9</figcaption></figure>
+      <figure class="wide"><video src="v/main.mp4" poster="img/poster_main.webp" controls preload="none" playsinline></video><figcaption><b><span class="en">Main film</span><span class="uk">Основний ролик</span></b>50″ · 16:9</figcaption></figure>
       <figure class="v45"><video src="v/teaser.mp4" poster="img/poster_teaser.webp" controls preload="none" playsinline muted></video><figcaption><b><span class="en">Teaser</span><span class="uk">Тизер</span></b><span class="en">Pre-launch · 4:5</span><span class="uk">Перед запуском · 4:5</span></figcaption></figure>
       <figure class="v45"><video src="v/some1.mp4" poster="img/poster_some1.webp" controls preload="none" playsinline></video><figcaption><b>Social #1</b>6″ · 4:5</figcaption></figure>
       <figure class="v45"><video src="v/some2.mp4" poster="img/poster_some2.webp" controls preload="none" playsinline></video><figcaption><b>Social #2</b>6″ · 4:5</figcaption></figure>
@@ -405,7 +433,7 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px 28px;just
       <p class="lead" style="margin-top:22px"><span class="en">Rexton’s first Instant Fit device combining Bluetooth connectivity with Multi-Voice Focus technology.</span><span class="uk">Перший пристрій Rexton формату Instant Fit, що поєднує Bluetooth-з’єднання з технологією Multi-Voice Focus.</span></p>
       <div class="credits">
         <div><span class="en">Director · AI production</span><span class="uk">Режисер · ШІ-виробництво</span><b>Andrey Timoschuk</b></div>
-        <div><span class="en">Script</span><span class="uk">Сценарій</span><b><span class="en">Developed with a copywriter for this campaign</span><span class="uk">Розроблено з копірайтером для кампанії</span></b></div>
+        <div><span class="en">Script</span><span class="uk">Сценарій</span><b><span class="en">Original script, created specifically for this campaign by the creative team</span><span class="uk">Оригінальний сценарій, створений спеціально для цієї кампанії креативною командою</span></b></div>
         <div><span class="en">Client</span><span class="uk">Клієнт</span><b>REXTON · WS Audiology</b></div>
         <div><span class="en">Agency</span><span class="uk">Агенція</span><b>Locaria</b></div>
         <div><span class="en">Images · characters · elements</span><span class="uk">Зображення · персонажі · елементи</span><b>Magnific</b></div>
@@ -467,7 +495,32 @@ document.querySelectorAll('.scroller').forEach(s=>s.addEventListener('keydown',e
 function setL(l){document.body.dataset.l=l;document.documentElement.lang=l==='uk'?'uk':'en';document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));try{localStorage.setItem('rx-l',l)}catch(e){}show(cur)}
 document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>setL(b.dataset.set)));
 let saved='en';try{saved=localStorage.getItem('rx-l')||'en'}catch(e){}setL(saved);
-const nav=document.getElementById('nav');const onS=()=>nav.classList.toggle('on',scrollY>innerHeight*.6);addEventListener('scroll',onS,{passive:true});onS();
+const fv=document.getElementById('filmv'),pl=document.getElementById('film');
+const playFilm=()=>{pl.classList.add('on');fv.controls=true;fv.muted=false;const p=fv.play();if(p)p.catch(()=>{})};
+document.getElementById('pover').addEventListener('click',playFilm);
+document.getElementById('wbtn').addEventListener('click',e=>{e.preventDefault();pl.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(playFilm,350)});
+
+{const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+ ico2='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+ const exitPseudo=box=>{box.classList.remove('fs');document.body.classList.remove('nofs');box.querySelector('.fsb').innerHTML=ico};
+ document.querySelectorAll('video[controls],#filmv').forEach(v=>{
+  if(v.closest('.hero')===null&&v.id!=='filmv'&&!v.hasAttribute('controls'))return;
+  let box=v.id==='filmv'?v.parentElement:null;
+  if(!box){box=document.createElement('div');v.parentNode.insertBefore(box,v);box.appendChild(v)}
+  box.classList.add('vfs');v.setAttribute('controlsList','nofullscreen');
+  const b=document.createElement('button');b.className='fsb';b.type='button';b.setAttribute('aria-label','Full screen');b.innerHTML=ico;box.appendChild(b);
+  b.addEventListener('click',async e=>{e.stopPropagation();
+   if(document.fullscreenElement){document.exitFullscreen();return}
+   if(box.classList.contains('fs')){exitPseudo(box);return}
+   if(v.id==='filmv'&&v.paused){box.classList.add('on');v.controls=true;v.play().catch(()=>{})}
+   try{if(box.requestFullscreen){await box.requestFullscreen();return}}catch(err){}
+   try{if(v.webkitEnterFullscreen&&!box.requestFullscreen){v.webkitEnterFullscreen();return}}catch(err){}
+   box.classList.add('fs');document.body.classList.add('nofs');b.innerHTML=ico2;
+  });
+  document.addEventListener('fullscreenchange',()=>{b.innerHTML=document.fullscreenElement===box?ico2:ico; box.classList.toggle('fs',document.fullscreenElement===box)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('fs')&&!document.fullscreenElement)exitPseudo(box)});
+ });}
+const nav=document.getElementById('nav');const onS=()=>nav.classList.toggle('on',scrollY>document.getElementById('made').offsetTop-70);addEventListener('scroll',onS,{passive:true});onS();
 }
 </script>
 </body>
